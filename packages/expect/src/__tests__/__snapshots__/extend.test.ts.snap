@@ -54,6 +54,24 @@ exports[`is available globally when matcher is variadic 1`] = `expected <r>15</>
 
 exports[`is ok if there is no message specified 1`] = `<r>No message was specified for this matcher.</>`;
 
+exports[`message of a failed asymmetric matcher shows only the first message when a received object is used twice 1`] = `
+<d>expect(</><r>received</><d>).</>toEqual<d>(</><g>expected</><d>) // deep equality</>
+
+<g>- Expected  - 2</>
+<r>+ Received  + 2</>
+
+<d>  Object {</>
+<d>    "x": Object {</>
+<g>-     "a": toBeWithinRange<1, 10> (expected 15 to be within range 1 - 10),</>
+<r>+     "a": 15,</>
+<d>    },</>
+<d>    "y": Object {</>
+<g>-     "a": toBeWithinRange<1, 12>,</>
+<r>+     "a": 15,</>
+<d>    },</>
+<d>  }</>
+`;
+
 exports[`prints an asymmetric matcher without a message as before 1`] = `
 <d>expect(</><r>received</><d>).</>toEqual<d>(</><g>expected</><d>) // deep equality</>
 

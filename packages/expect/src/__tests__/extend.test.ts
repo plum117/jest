@@ -359,6 +359,17 @@ describe('message of a failed asymmetric matcher', () => {
     ).toThrow('to be within range');
   });
 
+  it('shows only the first message when a received object is used twice', () => {
+    const received = {a: 15};
+
+    expect(() =>
+      jestExpect({x: received, y: received}).toEqual({
+        x: {a: jestExpect.toBeWithinRange(1, 10)},
+        y: {a: jestExpect.toBeWithinRange(1, 12)},
+      }),
+    ).toThrowErrorMatchingSnapshot();
+  });
+
   it('shows no message for a matcher on both sides', () => {
     const matcher = jestExpect.toBeWithinRange(1, 10);
 
