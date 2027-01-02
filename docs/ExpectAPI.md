@@ -1543,7 +1543,7 @@ expect.extend({
 
 :::note
 
-When a custom asymmetric matcher fails as an object property or an array item, for example `{count: expect.toBeWithinRange(1, 10)}` in `toEqual`, the diff shows its message on one line, cut at 120 characters. The message is not shown at the top level, in `toHaveBeenCalledWith` and `toHaveReturnedWith`, or inside `objectContaining`, `arrayContaining` and a `Set`.
+When a custom asymmetric matcher fails as an object property or an array item, for example `{count: expect.toBeWithinRange(1, 10)}` in `toEqual`, the diff shows its message on one line, cut at 120 characters. The message is not shown at the top level, in `toHaveBeenCalledWith` and `toHaveReturnedWith`, or inside `objectContaining`, `arrayContaining` and a `Set`. An expected object that is circular or used more than once also shows no message. If a received object is used more than once, only the first place shows a message.
 
 Classes that extend `AsymmetricMatcher` from `expect` can also show a message: return it from `getMismatchMessage(other)`, and return the name to print from `toAsymmetricMatcher()`.
 
